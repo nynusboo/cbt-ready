@@ -64,6 +64,8 @@ export const QuestionNavigator = memo(
 			}
 		};
 
+		const hasPassages = Boolean(questions?.some((q) => Boolean(q.passageId)));
+
 		return (
 			<div
 				className="bg-card rounded-2xl p-6 shadow-sm border border-border h-full flex flex-col"
@@ -82,7 +84,7 @@ export const QuestionNavigator = memo(
 					onFilterChange={setFilter}
 					onJumpNextUnanswered={handleJumpNextUnanswered}
 				/>
-				<QuestionNavigatorLegend />
+				<QuestionNavigatorLegend hasPassages={hasPassages} />
 				<QuestionNavigatorGrid
 					answers={answers}
 					currentIndex={currentIndex}

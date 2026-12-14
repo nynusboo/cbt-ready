@@ -1,4 +1,5 @@
 import katex from "katex";
+import "katex/dist/katex.min.css";
 import { Fragment, memo, useMemo } from "react";
 import { cn } from "@/shared/lib/utils";
 
@@ -89,14 +90,23 @@ function parseSegments(rawInput: string): ContentSegment[] {
 	return segments;
 }
 
+const mathHtmlCache = new Map<string, string>();
+
 function renderMathHtml(tex: string, displayMode: boolean): string {
+	const cacheKey = `${displayMode ? "1" : "0"}:${tex}`;
+	const cached = mathHtmlCache.get(cacheKey);
+	if (cached !== undefined) {
+		return cached;
+	}
 	try {
-		return katex.renderToString(tex, {
+		const html = katex.renderToString(tex, {
 			displayMode,
 			throwOnError: false,
 			strict: false,
 			output: "htmlAndMathml",
 		});
+		mathHtmlCache.set(cacheKey, html);
+		return html;
 	} catch {
 		return tex;
 	}
@@ -124,6 +134,7 @@ export const RichMathContent = memo(({ content, className }: RichMathContentProp
 								src={seg.src}
 								alt={seg.alt}
 								loading="lazy"
+								decoding="async"
 								className="mx-auto max-h-80 w-auto max-w-full rounded-lg object-contain"
 							/>
 						</figure>

@@ -82,7 +82,7 @@ export function ExamIncidentSupportDialog({
 
 	const diagnosticText = useMemo(() => {
 		return [
-			`[StudyNyNus Exam Incident Report]`,
+			`[CBT-Ready An Giang Exam Incident Report]`,
 			`Attempt ID: ${attemptId || "practice/local"}`,
 			`Exam ID: ${examId || "unknown"}`,
 			`Progress: ${completedCount}/${totalQuestions}`,
@@ -217,7 +217,7 @@ export function ExamIncidentSupportDialog({
 						<Button type="button" variant="outline" asChild className="min-h-11 gap-2">
 							<a
 								href={`mailto:nynus.boo@gmail.com?subject=${encodeURIComponent(
-									`[Sự cố thi thử] ${attemptId || examId || "StudyNyNus"}`,
+									`[Sự cố thi thử] ${attemptId || examId || "CBT-Ready An Giang"}`,
 								)}&body=${encodeURIComponent(diagnosticText)}`}
 							>
 								<Mail className="h-4 w-4" />

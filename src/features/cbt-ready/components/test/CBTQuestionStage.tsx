@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Flag, Send, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Flag, Send } from "lucide-react";
 import { useEffect } from "react";
 import { CBTScenarioIllustration } from "@/features/cbt-ready/components/illustrations/CBTScenarioIllustration";
 import type {
@@ -94,7 +93,7 @@ export const CBTQuestionStage = ({
 				className="min-h-11 gap-1.5 rounded-xl font-semibold"
 			>
 				<ArrowLeft className="size-4" />
-				<span>Câu trước</span>
+				<span>Trước</span>
 			</Button>
 
 			<div className="flex items-center gap-2">
@@ -104,7 +103,7 @@ export const CBTQuestionStage = ({
 						onClick={onNext}
 						className="min-h-11 gap-1.5 rounded-xl font-bold"
 					>
-						<span>Câu tiếp theo</span>
+						<span>Tiếp</span>
 						<ArrowRight className="size-4" />
 					</Button>
 				) : (
@@ -114,7 +113,7 @@ export const CBTQuestionStage = ({
 						className="min-h-11 gap-1.5 rounded-xl font-bold shadow-xs"
 					>
 						<Send className="size-4" />
-						<span>Rà soát & Nộp bài</span>
+						<span>Nộp bài</span>
 					</Button>
 				)}
 			</div>
@@ -122,13 +121,7 @@ export const CBTQuestionStage = ({
 	);
 
 	return (
-		<motion.div
-			key={question.id}
-			initial={{ opacity: 0, y: 6 }}
-			animate={{ opacity: 1, y: 0 }}
-			transition={{ duration: 0.16, ease: "easeOut" }}
-			className="min-w-0"
-		>
+		<div key={question.id} className="animate-fade-up min-w-0">
 			<Card className="min-w-0 gap-0 rounded-2xl border border-border/80 bg-card py-0 shadow-xs">
 				<CardHeader className="space-y-3 border-b border-border/60 px-4 py-3.5 sm:px-6 sm:py-4">
 					<div className="flex min-w-0 items-center justify-between gap-2">
@@ -137,37 +130,30 @@ export const CBTQuestionStage = ({
 								Câu {question.number}/{totalQuestions}
 							</span>
 							<span className="min-w-0 truncate text-xs font-medium text-muted-foreground">
-								Tình huống {question.part} • {question.competencyTag}
+								{question.part} • {question.competencyTag}
 							</span>
 						</div>
 
 						<Button
 							type="button"
 							variant={isFlagged ? "secondary" : "outline"}
-							size="sm"
+							size="icon"
 							onClick={onToggleFlag}
 							aria-pressed={isFlagged}
 							aria-label={isFlagged ? "Bỏ đánh dấu xem lại" : "Đánh dấu xem lại"}
+							title={isFlagged ? "Bỏ đánh dấu xem lại" : "Đánh dấu xem lại"}
 							className={cn(
-								"min-h-10 shrink-0 gap-1.5 rounded-xl px-2.5 text-xs font-semibold sm:px-3",
+								"size-9 shrink-0 rounded-xl",
 								isFlagged &&
 									"border-amber-400 bg-amber-50 text-amber-900 hover:bg-amber-100",
 							)}
 						>
-							<Flag className={cn("size-3.5", isFlagged && "fill-amber-500 text-amber-600")} />
-							<span className="sm:hidden">{isFlagged ? "Đã gắn cờ" : "Đánh dấu"}</span>
-							<span className="hidden sm:inline">
-								{isFlagged ? "Đã đánh dấu xem lại" : "Đánh dấu để xem lại"}
-							</span>
+							<Flag className={cn("size-4", isFlagged && "fill-amber-500 text-amber-600")} />
 						</Button>
 					</div>
 
 					{layoutVariant === "B" && (
-						<div className="space-y-2.5 rounded-xl border border-border/80 bg-muted/45 p-3">
-							<p className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground">
-								<Sparkles className="size-3.5 shrink-0 text-primary" />
-								<span>Bố cục B: Nút điều hướng đặt phía trên</span>
-							</p>
+						<div className="rounded-xl border border-border/80 bg-muted/45 p-3">
 							{navButtons}
 						</div>
 					)}
@@ -224,14 +210,8 @@ export const CBTQuestionStage = ({
 					{layoutVariant === "A" && (
 						<div className="border-t border-border/70 pt-4">{navButtons}</div>
 					)}
-
-					<p className="hidden text-[11px] text-muted-foreground md:block">
-						Mẹo thao tác nhanh: Dùng phím <strong>A / B / C / D</strong> (hoặc{" "}
-						<strong>1–4</strong>) để chọn đáp án và mũi tên <strong>← / →</strong>{" "}
-						để chuyển câu.
-					</p>
 				</CardContent>
 			</Card>
-		</motion.div>
+		</div>
 	);
 };

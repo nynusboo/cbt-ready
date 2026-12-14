@@ -34,7 +34,7 @@ type ReviewFilter = "all" | "wrong" | "correct" | "unanswered";
 function formatDuration(seconds: number): string {
 	const mins = Math.floor(seconds / 60);
 	const secs = seconds % 60;
-	return `${mins} phút ${secs.toString().padStart(2, "0")} giây`;
+	return `${mins}p ${secs.toString().padStart(2, "0")}s`;
 }
 
 function renderCorrectAnswerSummary(q: GraduationQuestion): string {
@@ -102,11 +102,10 @@ export const GraduationResultView = ({
 								{exam.examCode ? ` • Mã đề ${exam.examCode}` : ""}
 							</Badge>
 							<h1 className="font-display text-2xl font-extrabold text-foreground sm:text-3xl">
-								Kết quả bài thi thử tốt nghiệp THPT
+								Kết quả bài thi
 							</h1>
 							<p className="text-sm text-muted-foreground">
-								Thí sinh: <strong className="text-foreground">{candidateName}</strong>{" "}
-								• {exam.title}
+								Thí sinh: <strong className="text-foreground">{candidateName}</strong>
 							</p>
 						</div>
 
@@ -114,7 +113,7 @@ export const GraduationResultView = ({
 							<Award className="size-8 text-primary" />
 							<div>
 								<p className="text-xs font-semibold text-muted-foreground">
-									Điểm quy đổi (Thang 10)
+									Thang 10
 								</p>
 								<p className="font-display text-3xl font-extrabold text-primary sm:text-4xl">
 									{result.score10.toFixed(2)}
@@ -184,17 +183,9 @@ export const GraduationResultView = ({
 
 					{/* Readiness Note & Actions */}
 					<div className="flex flex-col justify-between gap-4 rounded-2xl border border-border/70 bg-muted/35 p-4 sm:flex-row sm:items-center">
-						<div>
-							<p className="font-display text-sm font-bold text-foreground">
-								Đánh giá: {result.readinessLabel}
-							</p>
-							{result.rawMaxPoints !== 10 && (
-								<p className="mt-0.5 text-xs text-muted-foreground">
-									Điểm thô: {result.rawEarnedPoints}/{result.rawMaxPoints} (được
-									quy đổi tuyến tính về thang điểm 10,00).
-								</p>
-							)}
-						</div>
+						<p className="font-display text-sm font-bold text-foreground">
+							{result.readinessLabel}
+						</p>
 						<div className="flex flex-wrap gap-2">
 							<Button
 								type="button"
@@ -203,12 +194,12 @@ export const GraduationResultView = ({
 								className="min-h-11 gap-1.5 rounded-xl font-semibold"
 							>
 								<RotateCcw className="size-4" />
-								<span>Làm lại đề này</span>
+								<span>Làm lại</span>
 							</Button>
 							<Button asChild className="min-h-11 gap-1.5 rounded-xl font-bold">
 								<Link to="/practice">
 									<BookOpen className="size-4" />
-									<span>Chọn đề môn khác</span>
+									<span>Đề khác</span>
 								</Link>
 							</Button>
 						</div>
@@ -221,7 +212,7 @@ export const GraduationResultView = ({
 				<CardHeader className="border-b border-border/60 px-6 py-5">
 					<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 						<CardTitle className="font-display text-lg sm:text-xl">
-							Chi tiết đáp án & Lời giải từng câu
+							Chi tiết bài làm
 						</CardTitle>
 						<div className="flex flex-wrap gap-1.5">
 							{(
@@ -229,10 +220,10 @@ export const GraduationResultView = ({
 									{ id: "all", label: `Tất cả (${result.totalQuestions})` },
 									{
 										id: "wrong",
-										label: `Cần xem lại (${result.wrongCount + result.partialCount})`,
+										label: `Sai (${result.wrongCount + result.partialCount})`,
 									},
 									{ id: "correct", label: `Đúng (${result.correctCount})` },
-									{ id: "unanswered", label: `Bỏ trống (${result.unansweredCount})` },
+									{ id: "unanswered", label: `Trống (${result.unansweredCount})` },
 								] as const
 							).map((tab) => (
 								<Button
@@ -353,7 +344,7 @@ export const GraduationResultView = ({
 											}
 											className="h-8 text-xs font-semibold text-primary"
 										>
-											{showSol ? "Ẩn lời giải" : "Xem lời giải chi tiết"}
+											{showSol ? "Ẩn lời giải" : "Lời giải"}
 										</Button>
 									)}
 								</div>

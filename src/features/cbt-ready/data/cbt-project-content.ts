@@ -82,21 +82,21 @@ export interface CBTResearchMetric {
 export const CBT_RESEARCH_HIGHLIGHTS: CBTResearchMetric[] = [
 	{
 		value: "319",
-		label: "Học sinh khảo sát tại 3 địa bàn An Giang",
+		label: "Học sinh tại 3 trường An Giang",
 		detail:
-			"THPT chuyên Huỳnh Mẫn Đạt (đô thị), THCS & THPT Thới Quản (xã) và THCS & THPT Kiên Hải (hải đảo).",
+			"Khảo sát tại Huỳnh Mẫn Đạt (đô thị), Thới Quản (xã) và Kiên Hải (hải đảo).",
 	},
 	{
 		value: "g = 1,37 – 1,49",
-		label: "Mức cải thiện nổi bật ở nhóm thực nghiệm (n = 180)",
+		label: "Cải thiện vượt trội (n = 180)",
 		detail:
-			"Nhóm tiếp cận CBT-Guide & CBT-Ready cải thiện vượt trội về Thích ứng (AD g = 1,37), Kỹ thuật (TECH g = 1,49) và An toàn (SAFE g = 0,80).",
+			"Nhóm thực nghiệm tăng rõ rệt về Thích ứng (AD) và Kỹ thuật (TECH).",
 	},
 	{
 		value: "46,7% → 36,7%",
-		label: "Sự cố kỹ thuật là rào cản lớn nhất và đã được tháo gỡ",
+		label: "Tháo gỡ lúng túng trước sự cố",
 		detail:
-			"46,7% học sinh từng lúng túng trước sự cố; sau trải nghiệm, 36,7% biết cách ứng phó an toàn và 31,1% sử dụng thành thạo chức năng thi.",
+			"Học sinh chuyển từ lúng túng sang chủ động xử lý an toàn khi thi.",
 	},
 ];
 

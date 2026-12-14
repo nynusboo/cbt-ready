@@ -1,15 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import {
-	ArrowRight,
 	Award,
 	BookOpen,
 	CheckCircle2,
-	ChevronDown,
-	ChevronUp,
+	Image as ImageIcon,
 	LogOut,
 	RotateCcw,
-	ShieldCheck,
 	XCircle,
 } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -50,7 +46,7 @@ type ReviewFilter = "all" | "wrong" | "correct";
 function formatDuration(seconds: number): string {
 	const mins = Math.floor(seconds / 60);
 	const secs = seconds % 60;
-	return `${mins} phút ${String(secs).padStart(2, "0")} giây`;
+	return `${mins}p ${String(secs).padStart(2, "0")}s`;
 }
 
 export const CBTResultView = ({
@@ -87,40 +83,29 @@ export const CBTResultView = ({
 		<div className="min-h-screen bg-background px-4 py-6 sm:py-10">
 			<div className="mx-auto max-w-5xl space-y-6">
 				{/* Score Hero Card */}
-				<motion.div
-					initial={{ opacity: 0, y: 12 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.2 }}
-				>
+				<div className="animate-fade-up">
 					<Card className="gap-0 overflow-hidden rounded-2xl border border-border/80 bg-card py-0 shadow-2xs">
 						<div className="border-b border-border/70 px-5 py-4 sm:px-7">
-							<div className="flex flex-wrap items-center justify-between gap-2">
-								<div>
-									<p className="font-mono text-xs font-semibold text-muted-foreground">
-										HOÀN TẤT CBT-READY • {profile.candidateCode}
-									</p>
-									<h1 className="mt-0.5 font-display text-lg font-extrabold text-foreground sm:text-2xl">
-										Kết quả đánh giá kỹ năng & thích ứng CBT
-									</h1>
-								</div>
-								<Badge className="border border-emerald-500/30 bg-emerald-500/12 font-semibold text-emerald-800 hover:bg-emerald-500/12">
-									Đã nộp bài
-								</Badge>
-							</div>
+							<h1 className="font-display text-lg font-extrabold text-foreground sm:text-2xl">
+								Kết quả CBT-Ready
+							</h1>
+							<p className="mt-0.5 text-xs font-medium text-muted-foreground">
+								Thí sinh: <strong className="text-foreground">{profile.candidateCode}</strong>
+							</p>
 						</div>
 
 						<CardContent className="space-y-5 p-5 sm:p-7">
-							<div className="grid gap-6 md:grid-cols-[220px_minmax(0,1fr)] md:items-center">
+							<div className="grid gap-6 md:grid-cols-[210px_minmax(0,1fr)] md:items-center">
 								<div className="flex flex-col items-center justify-center rounded-2xl border border-primary/25 bg-primary/[0.06] p-5 text-center">
 									<Award className="mb-1 size-7 text-primary" />
 									<p className="font-display text-4xl font-extrabold text-foreground">
 										{summary.totalCorrect}/{summary.totalQuestions}
 									</p>
 									<p className="mt-1 text-xs font-bold text-primary">
-										Điểm quy đổi: {summary.score10}/10 ({summary.percentage}%)
+										{summary.score10}/10 ({summary.percentage}%)
 									</p>
 									<p className="mt-1 text-[11px] text-muted-foreground">
-										Thời gian: {formatDuration(summary.elapsedSeconds)}
+										{formatDuration(summary.elapsedSeconds)}
 									</p>
 								</div>
 
@@ -154,9 +139,6 @@ export const CBTResultView = ({
 														{part.correctCount}/{part.totalCount} ({part.percentage}%)
 													</span>
 												</div>
-												<p className="mt-0.5 text-[11px] text-muted-foreground">
-													{part.subtitle}
-												</p>
 												<Progress value={part.percentage} className="mt-2 h-2" />
 											</div>
 										))}
@@ -164,111 +146,76 @@ export const CBTResultView = ({
 								</div>
 							</div>
 
-							{/* Real Exam Practice Next-Step Strip */}
-							<div className="flex flex-col gap-3 rounded-2xl border border-primary/25 bg-primary/[0.05] p-4 sm:flex-row sm:items-center sm:justify-between">
-								<div className="flex items-start gap-3">
-									<BookOpen className="mt-0.5 size-5 shrink-0 text-primary" />
-									<div className="space-y-0.5 text-xs sm:text-sm">
-										<p className="font-display font-bold text-foreground">
-											Cần luyện tập với đề thi thật?
-										</p>
-										<p className="text-muted-foreground">
-											Áp dụng kỹ năng CBT vừa rèn luyện vào kho đề luyện tập trên
-											StudyNyNus.
-										</p>
-									</div>
-								</div>
+							{/* Unified Compact Action Bar */}
+							<div className="flex flex-col gap-2.5 rounded-2xl border border-border/80 bg-muted/35 p-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+								<div className="flex flex-wrap gap-2">
+									<Button
+										asChild
+										variant="outline"
+										className="min-h-11 gap-1.5 rounded-xl border-primary/35 bg-card font-bold text-foreground hover:bg-primary/10"
+									>
+										<Link to="/practice">
+											<BookOpen className="size-4 text-primary" />
+											<span>Luyện đề thật</span>
+										</Link>
+									</Button>
 
-								<Button
-									asChild
-									variant="outline"
-									className="min-h-11 w-full shrink-0 gap-1.5 rounded-xl border-primary/35 bg-card font-bold text-foreground hover:bg-primary/10 sm:w-auto"
-								>
-									<Link to="/practice">
-										<span>Luyện tập làm đề thật</span>
-										<ArrowRight className="size-4 text-primary" />
-									</Link>
-								</Button>
-							</div>
-
-							{/* Shared-Device Safe Logout Prompt (Mirrors Q18) */}
-							<div className="flex flex-col gap-4 rounded-2xl border border-border/80 bg-muted/40 p-4 sm:flex-row sm:items-center sm:justify-between">
-								<div className="flex items-start gap-3">
-									<ShieldCheck className="mt-0.5 size-5 shrink-0 text-foreground" />
-									<div className="space-y-0.5 text-xs sm:text-sm">
-										<p className="font-display font-bold text-foreground">
-											Bước cuối trên máy tính dùng chung (Câu 18)
-										</p>
-										<p className="text-muted-foreground">
-											Nhấn <strong>Kết thúc phiên & Đăng xuất</strong> để xóa toàn
-											bộ bản nháp và thông tin thí sinh khỏi trình duyệt trước khi
-											rời máy.
-										</p>
-									</div>
-								</div>
-
-								<div className="flex w-full flex-col gap-2 sm:w-auto sm:shrink-0 sm:flex-row sm:items-center">
 									<Button
 										type="button"
 										variant="outline"
 										onClick={onRestart}
-										className="min-h-11 w-full gap-1.5 rounded-xl bg-card sm:w-auto"
+										className="min-h-11 gap-1.5 rounded-xl bg-card"
 									>
 										<RotateCcw className="size-4" />
-										<span>Làm lại bài thi</span>
+										<span>Làm lại</span>
 									</Button>
-
-									<AlertDialog>
-										<AlertDialogTrigger asChild>
-											<Button
-												type="button"
-												className="min-h-11 w-full gap-1.5 rounded-xl font-bold shadow-2xs sm:w-auto"
-											>
-												<LogOut className="size-4" />
-												<span>Kết thúc phiên & Đăng xuất</span>
-											</Button>
-										</AlertDialogTrigger>
-										<AlertDialogContent>
-											<AlertDialogHeader>
-												<AlertDialogTitle>
-													Kết thúc phiên & Đăng xuất an toàn?
-												</AlertDialogTitle>
-												<AlertDialogDescription>
-													Hệ thống sẽ xóa sạch toàn bộ dữ liệu tạm của phiên{" "}
-													<strong>{profile.candidateCode}</strong> khỏi bộ nhớ
-													trình duyệt trên thiết bị này.
-												</AlertDialogDescription>
-											</AlertDialogHeader>
-											<AlertDialogFooter>
-												<AlertDialogCancel className="min-h-11">
-													Xem lại tiếp
-												</AlertDialogCancel>
-												<AlertDialogAction
-													onClick={onEndSessionLogout}
-													className="min-h-11 font-bold"
-												>
-													Đăng xuất & xóa dữ liệu phiên
-												</AlertDialogAction>
-											</AlertDialogFooter>
-										</AlertDialogContent>
-									</AlertDialog>
 								</div>
+
+								<AlertDialog>
+									<AlertDialogTrigger asChild>
+										<Button
+											type="button"
+											className="min-h-11 gap-1.5 rounded-xl font-bold shadow-2xs"
+										>
+											<LogOut className="size-4" />
+											<span>Đăng xuất an toàn</span>
+										</Button>
+									</AlertDialogTrigger>
+									<AlertDialogContent>
+										<AlertDialogHeader>
+											<AlertDialogTitle>
+												Kết thúc phiên & đăng xuất?
+											</AlertDialogTitle>
+											<AlertDialogDescription>
+												Xóa toàn bộ dữ liệu tạm của{" "}
+												<strong>{profile.candidateCode}</strong> khỏi trình
+												duyệt.
+											</AlertDialogDescription>
+										</AlertDialogHeader>
+										<AlertDialogFooter>
+											<AlertDialogCancel className="min-h-11">
+												Hủy
+											</AlertDialogCancel>
+											<AlertDialogAction
+												onClick={onEndSessionLogout}
+												className="min-h-11 font-bold"
+											>
+												Đăng xuất & xóa dữ liệu
+											</AlertDialogAction>
+										</AlertDialogFooter>
+									</AlertDialogContent>
+								</AlertDialog>
 							</div>
 						</CardContent>
 					</Card>
-				</motion.div>
+				</div>
 
 				{/* Detailed Answer Review */}
 				<Card className="gap-0 rounded-2xl border border-border/80 bg-card py-0 shadow-2xs">
 					<CardHeader className="flex flex-col gap-3 border-b border-border/60 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-						<div>
-							<CardTitle className="font-display text-lg sm:text-xl">
-								Xem lại chi tiết 20 câu hỏi & Giải thích CBT-Guide
-							</CardTitle>
-							<p className="mt-1 text-xs text-muted-foreground">
-								Đối chiếu lựa chọn của em với đáp án chuẩn của dự án HMD26-011.
-							</p>
-						</div>
+						<CardTitle className="font-display text-lg sm:text-xl">
+							Chi tiết 20 câu
+						</CardTitle>
 
 						<div className="flex flex-wrap items-center gap-1.5">
 							{[
@@ -278,11 +225,11 @@ export const CBTResultView = ({
 								},
 								{
 									id: "wrong" as const,
-									label: `Câu sai (${wrongCount})`,
+									label: `Sai (${wrongCount})`,
 								},
 								{
 									id: "correct" as const,
-									label: `Câu đúng (${summary.totalCorrect})`,
+									label: `Đúng (${summary.totalCorrect})`,
 								},
 							].map((item) => (
 								<Button
@@ -302,7 +249,7 @@ export const CBTResultView = ({
 					<CardContent className="space-y-4 p-4 sm:p-6">
 						{filteredQuestions.length === 0 ? (
 							<div className="rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-								Không có câu hỏi nào trong nhóm lọc này.
+								Không có câu nào trong mục này.
 							</div>
 						) : (
 							filteredQuestions.map((question) => {
@@ -317,48 +264,45 @@ export const CBTResultView = ({
 										className="space-y-3 rounded-2xl border border-border/80 bg-background/60 p-4"
 									>
 										<div className="flex flex-wrap items-center justify-between gap-2">
-											<div className="flex flex-wrap items-center gap-2">
-												<Badge
-													variant="outline"
-													className={cn(
-														"gap-1 font-semibold",
-														isCorrect
-															? "border-emerald-500/35 bg-emerald-500/12 text-emerald-800"
-															: "border-destructive/35 bg-destructive/10 text-destructive",
-													)}
-												>
-													{isCorrect ? (
-														<CheckCircle2 className="size-3.5" />
-													) : (
-														<XCircle className="size-3.5" />
-													)}
-													<span>
-														Câu {question.number} • {isCorrect ? "Đúng" : "Cần xem lại"}
-													</span>
-												</Badge>
-												<Badge variant="outline" className="text-[11px]">
-													{question.partLabel}
-												</Badge>
-											</div>
+											<Badge
+												variant="outline"
+												className={cn(
+													"gap-1 font-semibold",
+													isCorrect
+														? "border-emerald-500/35 bg-emerald-500/12 text-emerald-800"
+														: "border-destructive/35 bg-destructive/10 text-destructive",
+												)}
+											>
+												{isCorrect ? (
+													<CheckCircle2 className="size-3.5" />
+												) : (
+													<XCircle className="size-3.5" />
+												)}
+												<span>
+													Câu {question.number} • {isCorrect ? "Đúng" : "Sai"}
+												</span>
+											</Badge>
 
 											{question.illustrationId && (
 												<Button
 													type="button"
 													size="sm"
-													variant="ghost"
+													variant={isIllustrationExpanded ? "secondary" : "ghost"}
 													onClick={() => toggleIllustration(question.id)}
-													className="min-h-9 gap-1 text-xs"
-												>
-													<span>
-														{isIllustrationExpanded
+													aria-label={
+														isIllustrationExpanded
 															? "Ẩn hình minh họa"
-															: "Xem hình minh họa"}
-													</span>
-													{isIllustrationExpanded ? (
-														<ChevronUp className="size-3.5" />
-													) : (
-														<ChevronDown className="size-3.5" />
-													)}
+															: "Xem hình minh họa"
+													}
+													title={
+														isIllustrationExpanded
+															? "Ẩn hình minh họa"
+															: "Xem hình minh họa"
+													}
+													className="min-h-9 gap-1 rounded-xl text-xs"
+												>
+													<ImageIcon className="size-3.5" />
+													<span>Hình</span>
 												</Button>
 											)}
 										</div>

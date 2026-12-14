@@ -26,14 +26,8 @@ export const CBTLandingHeader = () => {
 
 				<nav
 					aria-label="Điều hướng giới thiệu CBT-Ready"
-					className="hidden items-center gap-5 text-sm font-semibold text-muted-foreground md:flex"
+					className="hidden items-center gap-6 text-sm font-semibold text-muted-foreground md:flex"
 				>
-					<a
-						href="#tong-quan"
-						className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
-					>
-						Tổng quan
-					</a>
 					<a
 						href="#cbt-guide"
 						className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
@@ -44,14 +38,14 @@ export const CBTLandingHeader = () => {
 						href="#cau-truc-de"
 						className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
 					>
-						Cấu trúc đề
+						Cấu trúc
 					</a>
 					<Link
 						to="/practice"
 						className="inline-flex min-h-11 items-center gap-1.5 text-foreground/85 transition-colors hover:text-primary"
 					>
 						<BookOpen className="size-3.5 text-primary" />
-						<span>Luyện đề thật</span>
+						<span>Đề thật</span>
 					</Link>
 				</nav>
 
@@ -64,7 +58,7 @@ export const CBTLandingHeader = () => {
 					>
 						<Link to="/practice">
 							<BookOpen className="size-3.5 text-primary" />
-							<span>Luyện đề thật</span>
+							<span>Đề thật</span>
 						</Link>
 					</Button>
 

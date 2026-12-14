@@ -20,7 +20,6 @@ import { cn } from "@/shared/lib/utils";
 
 interface CBTTestHeaderProps {
 	profile: CBTSessionProfile;
-	partLabel: string;
 	timeLeftSeconds: number;
 	answeredCount: number;
 	totalQuestions: number;
@@ -43,7 +42,6 @@ function formatClock(totalSeconds: number): string {
 
 export const CBTTestHeader = ({
 	profile,
-	partLabel,
 	timeLeftSeconds,
 	answeredCount,
 	totalQuestions,
@@ -104,12 +102,6 @@ export const CBTTestHeader = ({
 								<Badge variant="outline" className="font-mono text-[11px]">
 									{profile.candidateCode}
 								</Badge>
-								<Badge
-									variant="secondary"
-									className="hidden text-[11px] font-semibold lg:inline-flex"
-								>
-									{partLabel}
-								</Badge>
 							</div>
 						</div>
 
@@ -148,13 +140,13 @@ export const CBTTestHeader = ({
 						</span>
 					</div>
 
-					{/* Right: Desktop Toolbar (md+) + Clean Single-Row Mobile Actions (< md) */}
+					{/* Right: Desktop Icon Toolbar (md+) + Clean Single-Row Mobile Actions (< md) */}
 					<div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
 						{profile.mode === "adaptive" && (
 							<div className="hidden items-center gap-1.5 md:flex">
 								<Button
 									type="button"
-									size="sm"
+									size="icon"
 									variant={isSimulatedOffline ? "destructive" : "outline"}
 									onClick={onToggleSimulatedOffline}
 									aria-label={
@@ -162,38 +154,43 @@ export const CBTTestHeader = ({
 											? "Khôi phục kết nối"
 											: "Giả lập mất mạng"
 									}
-									className="min-h-10 gap-1.5 text-xs font-semibold"
+									title={
+										isSimulatedOffline
+											? "Khôi phục kết nối"
+											: "Giả lập mất mạng"
+									}
+									className="size-10 rounded-xl"
 								>
-									<WifiOff className="size-3.5" />
-									<span>
-										{isSimulatedOffline ? "Đang mất mạng" : "Giả lập mất mạng"}
-									</span>
+									<WifiOff className="size-4" />
 								</Button>
 
 								<Button
 									type="button"
-									size="sm"
+									size="icon"
 									variant={layoutVariant === "B" ? "secondary" : "outline"}
 									onClick={onToggleLayoutVariant}
-									aria-label={`Đổi bố cục giao diện, hiện tại là bố cục ${layoutVariant}`}
-									className="min-h-10 gap-1.5 text-xs font-semibold"
+									aria-label={`Đổi bố cục giao diện (hiện tại ${layoutVariant})`}
+									title={`Bố cục ${layoutVariant}`}
+									className="relative size-10 rounded-xl"
 								>
-									<Columns2 className="size-3.5" />
-									<span>Bố cục {layoutVariant}</span>
+									<Columns2 className="size-4" />
+									<span className="absolute -right-1 -bottom-1 flex size-4 items-center justify-center rounded-full bg-foreground font-mono text-[9px] font-bold text-background">
+										{layoutVariant}
+									</span>
 								</Button>
 							</div>
 						)}
 
 						<Button
 							type="button"
-							size="sm"
+							size="icon"
 							variant="outline"
 							onClick={onOpenSupport}
 							aria-label="Báo sự cố / Hỗ trợ"
-							className="hidden min-h-10 gap-1.5 text-xs font-semibold md:inline-flex"
+							title="Báo sự cố / Hỗ trợ"
+							className="hidden size-10 rounded-xl md:inline-flex"
 						>
-							<LifeBuoy className="size-3.5 text-primary" />
-							<span>Báo sự cố / Hỗ trợ</span>
+							<LifeBuoy className="size-4 text-primary" />
 						</Button>
 
 						{/* Mobile Navigator Trigger */}

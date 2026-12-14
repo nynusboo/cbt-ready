@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import type { CBTSessionProfile } from "@/features/cbt-ready/types";
@@ -53,12 +52,13 @@ export const CBTEntryGate = ({ isOnline, onStart }: CBTEntryGateProps) => {
 					<Button
 						asChild
 						variant="ghost"
-						size="sm"
-						className="min-h-11 gap-1.5 px-2.5 text-muted-foreground hover:text-foreground"
+						size="icon"
+						aria-label="Quay lại"
+						title="Quay lại"
+						className="size-10 rounded-xl text-muted-foreground hover:text-foreground"
 					>
 						<Link to="/cbt">
 							<ArrowLeft className="size-4" />
-							<span>Quay lại giới thiệu</span>
 						</Link>
 					</Button>
 
@@ -74,11 +74,7 @@ export const CBTEntryGate = ({ isOnline, onStart }: CBTEntryGateProps) => {
 					</span>
 				</div>
 
-				<motion.div
-					initial={{ opacity: 0, y: 10 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.18 }}
-				>
+				<div className="animate-fade-up">
 					<Card className="gap-0 rounded-2xl border border-border/80 bg-card p-5 shadow-2xs sm:p-7">
 						<div className="mb-5 space-y-1">
 							<h1 className="font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
@@ -131,10 +127,7 @@ export const CBTEntryGate = ({ isOnline, onStart }: CBTEntryGateProps) => {
 									htmlFor="cbt-school-class"
 									className="text-sm font-semibold"
 								>
-									Trường / Lớp{" "}
-									<span className="font-normal text-muted-foreground">
-										(không bắt buộc)
-									</span>
+									Trường / Lớp
 								</Label>
 								<Input
 									id="cbt-school-class"
@@ -163,21 +156,17 @@ export const CBTEntryGate = ({ isOnline, onStart }: CBTEntryGateProps) => {
 								<ArrowRight className="size-4" />
 							</Button>
 
-							<div className="space-y-1 text-center text-[11px] text-muted-foreground">
-								<p>Không cần tài khoản • Tự xóa dữ liệu tạm khi đăng xuất.</p>
-								<p>
-									Muốn làm đề thi thật?{" "}
-									<Link
-										to="/practice"
-										className="font-semibold text-primary hover:underline"
-									>
-										Sang trang Luyện tập →
-									</Link>
-								</p>
-							</div>
+							<p className="text-center text-xs text-muted-foreground">
+								<Link
+									to="/practice"
+									className="font-semibold text-primary hover:underline"
+								>
+									Làm đề thi thật →
+								</Link>
+							</p>
 						</form>
 					</Card>
-				</motion.div>
+				</div>
 			</div>
 		</div>
 	);

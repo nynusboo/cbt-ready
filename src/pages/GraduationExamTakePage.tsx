@@ -1,7 +1,6 @@
 import { Link, useParams } from "@tanstack/react-router";
 import {
 	ArrowLeft,
-	BookOpen,
 	ChevronLeft,
 	ChevronRight,
 	Clock,
@@ -12,7 +11,7 @@ import {
 	Send,
 	ShieldCheck,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CBTSubmitReviewDialog } from "@/features/cbt-ready/components/test/CBTSubmitReviewDialog";
 import { QuestionNavigator } from "@/features/exam/components/QuestionNavigator";
 import { ExamConnectionBanner } from "@/features/exam/components/taking/ExamConnectionBanner";
@@ -50,10 +49,19 @@ export default function GraduationExamTakePage() {
 	const [submitDialogOpen, setSubmitDialogOpen] = useState(false);
 	const [supportDialogOpen, setSupportDialogOpen] = useState(false);
 
+	useEffect(() => {
+		document.title = session.exam
+			? `${session.exam.subject} (${session.exam.year}) • CBT-Ready`
+			: "Thi thử THPT • CBT-Ready";
+	}, [session.exam]);
+
 	if (session.loading) {
 		return (
-			<div className="flex min-h-screen items-center justify-center bg-background p-6 text-sm text-muted-foreground">
-				Đang tải nội dung đề thi...
+			<div className="flex min-h-screen items-center justify-center bg-background">
+				<div
+					aria-label="Đang tải đề thi"
+					className="size-7 animate-spin rounded-full border-2 border-primary border-t-transparent"
+				/>
 			</div>
 		);
 	}
@@ -78,34 +86,33 @@ export default function GraduationExamTakePage() {
 		return (
 			<div className="min-h-screen bg-background px-4 py-8 md:py-14">
 				<div className="mx-auto max-w-xl">
-					<div className="mb-4">
+					<div className="mb-3">
 						<Link
 							to="/practice"
-							className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground"
+							aria-label="Quay lại kho đề"
+							title="Quay lại kho đề"
+							className="inline-flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:bg-muted/60 hover:text-foreground"
 						>
 							<ArrowLeft className="size-4" />
-							<span>Chọn đề thi khác</span>
 						</Link>
 					</div>
 
 					<Card className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-sm">
 						<CardHeader className="border-b border-border/60 bg-slate-900 p-6 text-white">
-							<p className="font-mono text-xs font-bold tracking-wider text-primary uppercase">
-								Đề thi chính thức Bộ GD&ĐT • {exam.subject}
-							</p>
+							<div className="flex flex-wrap items-center gap-2 font-mono text-xs text-white/80">
+								<span className="font-bold text-primary uppercase">{exam.subject}</span>
+								<span>•</span>
+								<span>{exam.year}</span>
+								{exam.examCode && (
+									<>
+										<span>•</span>
+										<span>{exam.examCode}</span>
+									</>
+								)}
+							</div>
 							<CardTitle className="mt-1 font-display text-xl leading-snug text-white sm:text-2xl">
 								{exam.title}
 							</CardTitle>
-							<div className="mt-3 flex flex-wrap gap-2 text-xs">
-								<span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1">
-									Năm {exam.year}
-								</span>
-								{exam.examCode && (
-									<span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1">
-										Mã đề {exam.examCode}
-									</span>
-								)}
-							</div>
 						</CardHeader>
 
 						<CardContent className="space-y-5 p-6">
@@ -113,10 +120,19 @@ export default function GraduationExamTakePage() {
 								<div className="rounded-xl border border-border/70 bg-muted/35 p-3">
 									<p className="flex items-center gap-1.5 text-xs text-muted-foreground">
 										<FileText className="size-3.5 text-primary" />
-										Số lượng câu
+										Câu hỏi
 									</p>
 									<p className="mt-1 font-display text-lg font-extrabold">
 										{exam.questionCount} câu
+									</p>
+									<p className="text-[11px] text-muted-foreground">
+										{[
+											exam.countsByType.mc > 0 ? `${exam.countsByType.mc} TN` : "",
+											exam.countsByType.tf > 0 ? `${exam.countsByType.tf} Đ/S` : "",
+											exam.countsByType.sa > 0 ? `${exam.countsByType.sa} TLN` : "",
+										]
+											.filter(Boolean)
+											.join(" · ")}
 									</p>
 								</div>
 								<div className="rounded-xl border border-border/70 bg-muted/35 p-3">
@@ -134,19 +150,9 @@ export default function GraduationExamTakePage() {
 										Lưu nháp
 									</p>
 									<p className="mt-1 font-display text-sm font-bold text-foreground">
-										Tự động theo câu
+										Tự động
 									</p>
 								</div>
-							</div>
-
-							<div className="rounded-xl border border-border/70 bg-background p-3.5 text-xs text-muted-foreground">
-								Cấu trúc đề:{" "}
-								<strong className="text-foreground">
-									{exam.countsByType.mc > 0 ? `${exam.countsByType.mc} câu Trắc nghiệm 4 phương án` : ""}
-									{exam.countsByType.tf > 0 ? ` • ${exam.countsByType.tf} câu Đúng/Sai` : ""}
-									{exam.countsByType.sa > 0 ? ` • ${exam.countsByType.sa} câu Trả lời ngắn` : ""}
-								</strong>
-								. Điểm tự động quy đổi về thang 10,00 ngay khi nộp bài.
 							</div>
 
 							<form
@@ -158,7 +164,7 @@ export default function GraduationExamTakePage() {
 							>
 								<div className="space-y-1.5">
 									<Label htmlFor="grad-candidate-name" className="text-sm font-semibold">
-										Họ và tên / Mã thí sinh
+										Họ và tên
 									</Label>
 									<Input
 										id="grad-candidate-name"
@@ -175,7 +181,7 @@ export default function GraduationExamTakePage() {
 									className="min-h-12 w-full gap-2 rounded-xl text-base font-bold"
 								>
 									<Play className="size-4" />
-									<span>Bắt đầu làm bài</span>
+									<span>Bắt đầu</span>
 								</Button>
 							</form>
 						</CardContent>
@@ -235,18 +241,18 @@ export default function GraduationExamTakePage() {
 						<Link
 							to="/practice"
 							aria-label="Quay lại kho đề thi"
+							title="Quay lại kho đề thi"
 							className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-background text-muted-foreground hover:text-foreground"
 						>
-							<BookOpen className="size-4" />
+							<ArrowLeft className="size-4" />
 						</Link>
 						<div className="min-w-0">
 							<p className="truncate font-display text-sm font-extrabold text-foreground">
-								{exam.subject} ({exam.year})
+								{exam.subject} {exam.year}
 								{exam.examCode ? ` • ${exam.examCode}` : ""}
 							</p>
 							<p className="hidden truncate text-[11px] text-muted-foreground sm:block">
-								{session.candidateName} • Đã làm {session.answeredCount}/
-								{exam.questionCount} câu
+								{session.candidateName} • {session.answeredCount}/{exam.questionCount}
 							</p>
 						</div>
 					</div>
@@ -307,10 +313,11 @@ export default function GraduationExamTakePage() {
 						<Button
 							type="button"
 							variant="outline"
-							size="sm"
+							size="icon"
 							aria-label="Trạng thái lưu bài & hỗ trợ"
+							title="Hỗ trợ"
 							onClick={() => setSupportDialogOpen(true)}
-							className="hidden min-h-9 rounded-xl px-2.5 sm:inline-flex"
+							className="hidden size-9 rounded-xl sm:inline-flex"
 						>
 							<LifeBuoy className="size-4 text-primary" />
 						</Button>
@@ -365,7 +372,7 @@ export default function GraduationExamTakePage() {
 								className="min-h-11 gap-1.5 rounded-xl font-semibold"
 							>
 								<ChevronLeft className="size-4" />
-								<span>Câu trước</span>
+								<span>Trước</span>
 							</Button>
 
 							{session.currentIndex < exam.questionCount - 1 ? (
@@ -374,7 +381,7 @@ export default function GraduationExamTakePage() {
 									onClick={() => session.goToQuestion(session.currentIndex + 1)}
 									className="min-h-11 gap-1.5 rounded-xl font-bold"
 								>
-									<span>Câu tiếp theo</span>
+									<span>Tiếp</span>
 									<ChevronRight className="size-4" />
 								</Button>
 							) : (
@@ -384,7 +391,7 @@ export default function GraduationExamTakePage() {
 									className="min-h-11 gap-1.5 rounded-xl font-bold"
 								>
 									<Send className="size-4" />
-									<span>Rà soát & nộp bài</span>
+									<span>Nộp bài</span>
 								</Button>
 							)}
 						</div>

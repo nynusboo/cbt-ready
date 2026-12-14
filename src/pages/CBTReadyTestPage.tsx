@@ -26,7 +26,7 @@ const CBTReadyTestPage = () => {
 	const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
 	useEffect(() => {
-		document.title = "Phòng thi thử CBT-Ready • HMD26-011 | StudyNyNus";
+		document.title = "Thi thử CBT-Ready • HMD26-011";
 	}, []);
 
 	const navigatorQuestions = useMemo<NavigatorQuestion[]>(
@@ -69,7 +69,6 @@ const CBTReadyTestPage = () => {
 		<div className="min-h-screen bg-background text-foreground">
 			<CBTTestHeader
 				profile={session.profile}
-				partLabel={currentQuestion.partLabel}
 				timeLeftSeconds={session.timeLeftSeconds}
 				answeredCount={session.answeredCount}
 				totalQuestions={CBT_WORD_QUESTIONS.length}
@@ -136,8 +135,8 @@ const CBTReadyTestPage = () => {
 				>
 					<SheetHeader className="pb-2">
 						<SheetTitle>Danh sách câu hỏi</SheetTitle>
-						<SheetDescription>
-							Chạm vào số câu để di chuyển hoặc dùng bộ lọc câu chưa làm.
+						<SheetDescription className="sr-only">
+							Chọn số câu để chuyển câu hỏi
 						</SheetDescription>
 					</SheetHeader>
 					<div className="mt-2">

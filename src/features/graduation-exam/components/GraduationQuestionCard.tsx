@@ -27,9 +27,9 @@ interface GraduationQuestionCardProps {
 }
 
 const PART_BADGE: Record<GraduationQuestion["type"], { part: string; label: string }> = {
-	MC: { part: "Phần I", label: "Trắc nghiệm 4 phương án" },
-	TF: { part: "Phần II", label: "Đúng / Sai (4 ý)" },
-	SA: { part: "Phần III", label: "Trả lời ngắn" },
+	MC: { part: "Phần I", label: "TN" },
+	TF: { part: "Phần II", label: "Đ/S" },
+	SA: { part: "Phần III", label: "TLN" },
 };
 
 export const GraduationQuestionCard = ({
@@ -91,17 +91,19 @@ export const GraduationQuestionCard = ({
 					<Button
 						type="button"
 						variant={isFlagged ? "default" : "outline"}
-						size="sm"
+						size="icon"
 						onClick={() => onToggleFlag(question.id)}
+						aria-pressed={isFlagged}
+						aria-label={isFlagged ? "Bỏ đánh dấu xem lại" : "Đánh dấu xem lại"}
+						title={isFlagged ? "Bỏ đánh dấu xem lại" : "Đánh dấu xem lại"}
 						className={cn(
-							"min-h-10 gap-1.5 rounded-xl font-semibold",
+							"size-9 rounded-xl",
 							isFlagged
 								? "bg-amber-500 text-slate-950 hover:bg-amber-600"
 								: "text-muted-foreground hover:text-foreground",
 						)}
 					>
-						<Flag className="size-3.5" />
-						<span>{isFlagged ? "Đã đánh dấu xem lại" : "Đánh dấu xem lại"}</span>
+						<Flag className={cn("size-4", isFlagged && "fill-current")} />
 					</Button>
 				</div>
 
@@ -153,7 +155,7 @@ export const GraduationQuestionCard = ({
 				{question.type === "TF" && question.statements && (
 					<div className="space-y-3">
 						<p className="text-xs text-muted-foreground">
-							Chọn <strong>Đúng</strong> hoặc <strong>Sai</strong> cho từng ý a), b), c), d). Đúng 1 ý: 0,1đ • 2 ý: 0,25đ • 3 ý: 0,5đ • 4 ý: 1,0đ.
+							Đúng 1/2/3/4 ý: 0,1 · 0,25 · 0,5 · 1,0đ.
 						</p>
 						<div className="divide-y divide-border/70 rounded-xl border border-border/80 bg-background">
 							{question.statements.map((stmt) => {
@@ -207,12 +209,12 @@ export const GraduationQuestionCard = ({
 
 				{/* SA Short Answer */}
 				{question.type === "SA" && (
-					<div className="space-y-2.5 rounded-xl border border-border/80 bg-muted/25 p-4">
+					<div className="space-y-2 rounded-xl border border-border/80 bg-muted/25 p-4">
 						<Label
 							htmlFor={`sa-input-${question.id}`}
 							className="font-display text-sm font-bold text-foreground"
 						>
-							Nhập kết quả trả lời ngắn (số nguyên hoặc số thập phân)
+							Đáp án ngắn
 						</Label>
 						<Input
 							id={`sa-input-${question.id}`}
@@ -220,12 +222,9 @@ export const GraduationQuestionCard = ({
 							inputMode="decimal"
 							value={enteredSA}
 							onChange={(e) => onChangeSA(question.id, e.target.value)}
-							placeholder="Ví dụ: 7,35 hoặc -12"
+							placeholder="VD: 7,35 hoặc -12"
 							className="h-12 max-w-xs rounded-xl bg-background font-mono text-base font-bold"
 						/>
-						<p className="text-xs text-muted-foreground">
-							Hệ thống chấp nhận cả dấu phẩy (<code>7,35</code>) và dấu chấm (<code>7.35</code>).
-						</p>
 					</div>
 				)}
 			</article>

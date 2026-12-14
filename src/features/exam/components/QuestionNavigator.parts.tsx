@@ -298,7 +298,7 @@ export function QuestionNavigatorFilterBar({
 				<SkipForward className="h-3.5 w-3.5 shrink-0" />
 				<span>
 					{counts.unanswered > 0
-						? uiText("Câu chưa trả lời tiếp theo")
+						? uiText("Câu chưa làm")
 						: uiText("Đã trả lời hết")}
 				</span>
 			</button>
@@ -316,13 +316,17 @@ export function QuestionNavigatorGrid(props: QuestionNavigatorGridProps) {
 	return <GroupedQuestionGrid {...props} />;
 }
 
-export function QuestionNavigatorLegend() {
+export function QuestionNavigatorLegend({
+	hasPassages = false,
+}: {
+	hasPassages?: boolean;
+}) {
   useUiLanguage();
 
 	const { t } = useTranslation("practice");
 
 	return (
-		<div className="grid grid-cols-2 gap-3 mb-6 text-xs text-muted-foreground">
+		<div className="grid grid-cols-2 gap-2.5 mb-5 text-xs text-muted-foreground">
 			<div className="flex items-center gap-2">
 				<div className="w-2.5 h-2.5 rounded-full border border-destructive" aria-hidden="true" />
 				<span>{t("taking_exam.navigator.current")}</span>
@@ -339,10 +343,12 @@ export function QuestionNavigatorLegend() {
 				<div className="w-2.5 h-2.5 rounded-full border border-border" aria-hidden="true" />
 				<span>{t("taking_exam.navigator.unanswered")}</span>
 			</div>
-			<div className="flex items-center gap-2 col-span-2 pt-1 border-t border-border/50">
-				<div className="w-2 h-2 rounded-full bg-primary" aria-hidden="true" />
-				<span>{uiText("Có bài đọc (Passage)")}</span>
-			</div>
+			{hasPassages && (
+				<div className="flex items-center gap-2 col-span-2 pt-1 border-t border-border/50">
+					<div className="w-2 h-2 rounded-full bg-primary" aria-hidden="true" />
+					<span>{uiText("Có bài đọc")}</span>
+				</div>
+			)}
 		</div>
 	);
 }

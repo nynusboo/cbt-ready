@@ -5,11 +5,45 @@ import {
 	Outlet,
 	RouterProvider,
 } from "@tanstack/react-router";
+import { lazy, Suspense, type ComponentType } from "react";
 import { Toaster } from "sonner";
-import CBTReadyLandingPage from "@/pages/CBTReadyLandingPage";
-import CBTReadyTestPage from "@/pages/CBTReadyTestPage";
-import GraduationExamListPage from "@/pages/GraduationExamListPage";
-import GraduationExamTakePage from "@/pages/GraduationExamTakePage";
+
+const CBTReadyLandingPage = lazy(
+	() => import("@/pages/CBTReadyLandingPage"),
+);
+const CBTReadyTestPage = lazy(() => import("@/pages/CBTReadyTestPage"));
+const GraduationExamListPage = lazy(
+	() => import("@/pages/GraduationExamListPage"),
+);
+const GraduationExamTakePage = lazy(
+	() => import("@/pages/GraduationExamTakePage"),
+);
+
+function PageLoader() {
+	return (
+		<div className="flex min-h-screen items-center justify-center bg-background">
+			<div
+				aria-label="Đang tải trang"
+				className="size-7 animate-spin rounded-full border-2 border-primary border-t-transparent"
+			/>
+		</div>
+	);
+}
+
+function withPageSuspense(Component: ComponentType) {
+	return function LazyPageRoute() {
+		return (
+			<Suspense fallback={<PageLoader />}>
+				<Component />
+			</Suspense>
+		);
+	};
+}
+
+const LandingRouteComponent = withPageSuspense(CBTReadyLandingPage);
+const TestRouteComponent = withPageSuspense(CBTReadyTestPage);
+const PracticeRouteComponent = withPageSuspense(GraduationExamListPage);
+const PracticeExamRouteComponent = withPageSuspense(GraduationExamTakePage);
 
 const rootRoute = createRootRoute({
 	component: () => (
@@ -23,37 +57,37 @@ const rootRoute = createRootRoute({
 const indexRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/",
-	component: CBTReadyLandingPage,
+	component: LandingRouteComponent,
 });
 
 const cbtRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/cbt",
-	component: CBTReadyLandingPage,
+	component: LandingRouteComponent,
 });
 
 const cbtTestRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/cbt/test",
-	component: CBTReadyTestPage,
+	component: TestRouteComponent,
 });
 
 const testRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/test",
-	component: CBTReadyTestPage,
+	component: TestRouteComponent,
 });
 
 const practiceRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/practice",
-	component: GraduationExamListPage,
+	component: PracticeRouteComponent,
 });
 
 const practiceExamRoute = createRoute({
 	getParentRoute: () => rootRoute,
 	path: "/practice/$examId",
-	component: GraduationExamTakePage,
+	component: PracticeExamRouteComponent,
 });
 
 const routeTree = rootRoute.addChildren([

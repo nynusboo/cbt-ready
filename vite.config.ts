@@ -10,6 +10,32 @@ export default defineConfig({
 			"@": path.resolve(__dirname, "./src"),
 		},
 	},
+	build: {
+		rollupOptions: {
+			output: {
+				manualChunks(id) {
+					if (id.includes("node_modules/katex")) {
+						return "vendor-katex";
+					}
+					if (
+						id.includes("node_modules/react/") ||
+						id.includes("node_modules/react-dom/") ||
+						id.includes("node_modules/@tanstack/react-router")
+					) {
+						return "vendor-react";
+					}
+					if (
+						id.includes("node_modules/@radix-ui") ||
+						id.includes("node_modules/lucide-react") ||
+						id.includes("node_modules/sonner")
+					) {
+						return "vendor-ui";
+					}
+					return undefined;
+				},
+			},
+		},
+	},
 	test: {
 		environment: "jsdom",
 		globals: false,

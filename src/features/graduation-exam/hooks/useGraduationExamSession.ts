@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useExamConnectionMonitor } from "@/features/exam/hooks/useExamConnectionMonitor";
+import { fetchExamById } from "@/features/graduation-exam/lib/exam-loader";
 import {
 	isQuestionAnswered,
 	scoreGraduationExam,
@@ -57,13 +58,7 @@ export function useGraduationExamSession(examId: string) {
 		setPhase("overview");
 		setElapsedOnSubmit(null);
 
-		fetch(`/exams/${encodeURIComponent(examId)}.json`)
-			.then(async (res) => {
-				if (!res.ok) {
-					throw new Error(`Không tìm thấy đề thi (${res.status})`);
-				}
-				return (await res.json()) as GraduationExamData;
-			})
+		fetchExamById(examId)
 			.then((data) => {
 				if (cancelled) return;
 				setExam(data);

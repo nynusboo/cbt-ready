@@ -27,11 +27,8 @@ export const CBTSessionEndedView = ({
 							Phiên thi đã kết thúc an toàn
 						</h1>
 						<p className="text-sm leading-relaxed text-muted-foreground">
-							Toàn bộ dữ liệu phiên làm bài tạm thời và bản nháp{" "}
-							<code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
-								nynus_cbt_*
-							</code>{" "}
-							đã được xóa sạch khỏi trình duyệt. Em có thể yên tâm rời khỏi máy tính.
+							Toàn bộ dữ liệu phiên và bản nháp đã được xóa khỏi trình duyệt. Em
+							có thể yên tâm rời khỏi máy tính.
 						</p>
 					</div>
 

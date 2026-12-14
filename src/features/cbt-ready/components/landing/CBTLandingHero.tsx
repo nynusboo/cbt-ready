@@ -1,10 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import {
 	ArrowRight,
 	BookOpen,
-	BookOpenCheck,
-	Compass,
 	ExternalLink,
 	Hand,
 	ShieldAlert,
@@ -42,7 +39,7 @@ function renderStepAction(code: string) {
 					rel="noopener noreferrer"
 					className="inline-flex items-center gap-1 pt-2 text-[11px] font-semibold text-primary hover:underline"
 				>
-					<span>Làm khảo sát CBT-RAT</span>
+					<span>Khảo sát</span>
 					<ExternalLink className="size-3" />
 				</a>
 			);
@@ -52,7 +49,7 @@ function renderStepAction(code: string) {
 					href="#cbt-guide"
 					className="inline-flex items-center gap-1 pt-2 text-[11px] font-semibold text-primary hover:underline"
 				>
-					<span>Xem cẩm nang & video</span>
+					<span>Cẩm nang</span>
 					<ArrowRight className="size-3" />
 				</a>
 			);
@@ -62,7 +59,7 @@ function renderStepAction(code: string) {
 					to="/cbt/test"
 					className="inline-flex items-center gap-1 pt-2 text-[11px] font-bold text-primary hover:underline"
 				>
-					<span>Vào thi 20 câu</span>
+					<span>Vào thi</span>
 					<ArrowRight className="size-3" />
 				</Link>
 			);
@@ -74,7 +71,7 @@ function renderStepAction(code: string) {
 					rel="noopener noreferrer"
 					className="inline-flex items-center gap-1 pt-2 text-[11px] font-semibold text-primary hover:underline"
 				>
-					<span>Mở phiếu đánh giá lại</span>
+					<span>Đánh giá lại</span>
 					<ExternalLink className="size-3" />
 				</a>
 			);
@@ -89,12 +86,7 @@ export const CBTLandingHero = () => {
 		>
 			<div className="container mx-auto px-4 md:px-8">
 				<div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:gap-12">
-					<motion.div
-						initial={{ opacity: 0, y: 12 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.22, ease: "easeOut" }}
-						className="min-w-0 space-y-5"
-					>
+					<div className="animate-fade-up min-w-0 space-y-5">
 						<Badge
 							variant="secondary"
 							className="inline-flex h-auto max-w-full items-center gap-1.5 rounded-full border border-border/60 bg-muted/60 px-3 py-1 text-left text-xs font-semibold whitespace-normal text-foreground"
@@ -112,23 +104,13 @@ export const CBTLandingHero = () => {
 						</h1>
 
 						<p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg">
-							Trang thực hành thuộc đề tài{" "}
-							<strong className="font-semibold text-foreground">
-								“{CBT_PROJECT_META.title}”
-							</strong>{" "}
-							— hỗ trợ học sinh từ “biết thao tác” đến “biết ứng phó, tuân thủ
-							và chủ động thích ứng”.
+							Thực hành thao tác thi số, xử lý sự cố và rèn luyện đề tốt nghiệp
+							THPT chính thức.
 						</p>
 
-						<div className="border-l-2 border-primary/40 pl-3.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-							<p className="font-semibold text-foreground">
-								{CBT_PROJECT_META.school} ({CBT_PROJECT_META.year})
-							</p>
-							<p className="mt-0.5">
-								Nhóm thực hiện: {CBT_PROJECT_META.students.join(" & ")} • GVHD:{" "}
-								{CBT_PROJECT_META.advisor}
-							</p>
-						</div>
+						<p className="border-l-2 border-primary/40 pl-3.5 text-xs font-semibold text-muted-foreground sm:text-sm">
+							THPT chuyên Huỳnh Mẫn Đạt • An Giang • 2026–2027
+						</p>
 
 						<div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
 							<Button
@@ -153,40 +135,21 @@ export const CBTLandingHero = () => {
 									<span>Luyện đề thật</span>
 								</Link>
 							</Button>
-
-							<Button
-								asChild
-								variant="ghost"
-								size="lg"
-								className="min-h-11 w-full gap-1.5 rounded-xl px-3.5 text-sm font-semibold text-muted-foreground hover:text-foreground sm:w-auto"
-							>
-								<a href="#cbt-guide">
-									<BookOpenCheck className="size-4 shrink-0 text-muted-foreground" />
-									<span>Xem CBT-Guide</span>
-								</a>
-							</Button>
 						</div>
-					</motion.div>
+					</div>
 
-					{/* Minimalist Figure 3: 4-Step Integrated Support Process */}
-					<motion.div
-						initial={{ opacity: 0, y: 14 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.25, delay: 0.05, ease: "easeOut" }}
-						className="min-w-0 rounded-2xl border border-border/80 bg-card p-4 shadow-2xs sm:p-6"
+					{/* Minimalist 4-Step Integrated Support Process */}
+					<div
+						className="animate-fade-up min-w-0 rounded-2xl border border-border/80 bg-card p-4 shadow-2xs sm:p-6"
+						style={{ animationDelay: "50ms" }}
 					>
-						<div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-							<div>
-								<p className="font-display text-[11px] font-bold tracking-wider text-primary uppercase">
-									Quy trình tích hợp
-								</p>
-								<h2 className="font-display text-base font-extrabold text-foreground sm:text-xl">
-									4 bước thích ứng thi trên máy tính
-								</h2>
-							</div>
-							<span className="rounded-full border border-border/80 bg-muted/50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-muted-foreground">
-								{CBT_PROJECT_META.code}
-							</span>
+						<div className="mb-4">
+							<p className="font-display text-[11px] font-bold tracking-wider text-primary uppercase">
+								Quy trình tích hợp
+							</p>
+							<h2 className="font-display text-base font-extrabold text-foreground sm:text-xl">
+								4 bước thích ứng thi trên máy tính
+							</h2>
 						</div>
 
 						<div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
@@ -199,21 +162,14 @@ export const CBTLandingHero = () => {
 									)}
 								>
 									<div className="space-y-1.5">
-										<div className="flex flex-wrap items-center justify-between gap-1.5">
-											<span
-												className={cn(
-													"inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold",
-													STEP_BADGE_CLASSES[step.accent],
-												)}
-											>
-												{step.stepNumber} • {step.code}
-											</span>
-											{step.isActive && (
-												<span className="whitespace-nowrap rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-bold text-foreground">
-													Thực hành ngay
-												</span>
+										<span
+											className={cn(
+												"inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold",
+												STEP_BADGE_CLASSES[step.accent],
 											)}
-										</div>
+										>
+											{step.stepNumber} • {step.code}
+										</span>
 										<h3 className="font-display text-sm font-bold">
 											{step.title}
 										</h3>
@@ -230,25 +186,20 @@ export const CBTLandingHero = () => {
 						<div className="mt-3.5 flex flex-wrap items-center justify-center gap-2 rounded-xl border border-border/70 bg-muted/35 px-3 py-2.5 text-xs font-semibold text-foreground sm:justify-between sm:px-4">
 							<span className="inline-flex items-center gap-1.5 text-muted-foreground">
 								<Hand className="size-3.5" />
-								Biết thao tác
+								Thao tác
 							</span>
 							<ArrowRight className="size-3.5 text-muted-foreground/70" />
 							<span className="inline-flex items-center gap-1.5 text-muted-foreground">
 								<ShieldAlert className="size-3.5" />
-								Biết ứng phó
+								Ứng phó
 							</span>
 							<ArrowRight className="size-3.5 text-muted-foreground/70" />
 							<span className="inline-flex items-center gap-1.5 font-bold text-primary">
 								<Target className="size-3.5" />
-								Chủ động thích ứng
+								Thích ứng
 							</span>
 						</div>
-
-						<p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px] text-muted-foreground">
-							<Compass className="size-3.5 shrink-0 text-primary" />
-							<span>{CBT_PROJECT_META.coreMessage}</span>
-						</p>
-					</motion.div>
+					</div>
 				</div>
 			</div>
 		</section>

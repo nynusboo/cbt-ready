@@ -5,7 +5,7 @@ import { CBTProjectHighlights } from "@/features/cbt-ready/components/landing/CB
 
 const CBTReadyLandingPage = () => {
 	useEffect(() => {
-		document.title = "CBT-Ready • Dự án HMD26-011 | StudyNyNus";
+		document.title = "CBT-Ready • HMD26-011";
 	}, []);
 
 	return (
