@@ -1,30 +1,49 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { gunzipSync } from "node:zlib";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import zlib from "node:zlib";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const CHUNKS_DIR = join(ROOT, "exams-chunks");
-const TARGET_DIR = join(ROOT, "public", "exams");
+const ROOT = process.cwd();
+const OUT_DIR = path.join(ROOT, "public", "exams");
+const LOCAL_BUNDLE = path.join(ROOT, "exams-bundle.json.gz");
+const REMOTE_BUNDLE_URL =
+  "https://raw.githubusercontent.com/nynusboo/cbt-ready/main/exams-bundle.json.gz";
+const EXPECTED_SHA256 =
+  "0cf613b94677f21ab12e89b1183e122f8f14330677d52eb15cadafc726dcd719";
 
-const chunkFiles = readdirSync(CHUNKS_DIR)
-	.filter((name) => name.endsWith(".bin"))
-	.sort();
-
-if (chunkFiles.length === 0) {
-	throw new Error(`No .bin chunks found in ${CHUNKS_DIR}`);
+async function loadBundleBuffer() {
+  if (fs.existsSync(LOCAL_BUNDLE)) {
+    return fs.readFileSync(LOCAL_BUNDLE);
+  }
+  const response = await fetch(REMOTE_BUNDLE_URL);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch exams bundle: HTTP ${response.status}`);
+  }
+  return Buffer.from(await response.arrayBuffer());
 }
 
-const gzBuffer = Buffer.concat(chunkFiles.map((name) => readFileSync(join(CHUNKS_DIR, name))));
-const jsonText = gunzipSync(gzBuffer).toString("utf8");
-const filesMap = JSON.parse(jsonText);
+async function main() {
+  if (fs.existsSync(path.join(OUT_DIR, "index.json"))) {
+    console.log("public/exams/index.json already present; skipping unpack.");
+    return;
+  }
 
-mkdirSync(TARGET_DIR, { recursive: true });
+  const gzBuf = await loadBundleBuffer();
+  const digest = crypto.createHash("sha256").update(gzBuf).digest("hex");
+  if (digest !== EXPECTED_SHA256) {
+    throw new Error(`Bundle SHA-256 mismatch: expected ${EXPECTED_SHA256}, got ${digest}`);
+  }
 
-let count = 0;
-for (const [filename, content] of Object.entries(filesMap)) {
-	writeFileSync(join(TARGET_DIR, filename), JSON.stringify(content), "utf8");
-	count++;
+  const bundle = JSON.parse(zlib.gunzipSync(gzBuf).toString("utf8"));
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  const entries = Object.entries(bundle);
+  for (const [name, content] of entries) {
+    fs.writeFileSync(path.join(OUT_DIR, name), String(content), "utf8");
+  }
+  console.log(`Unpacked ${entries.length} exam JSON files into public/exams/.`);
 }
 
-console.log(`Unpacked ${count} exam JSON files into ${TARGET_DIR}`);
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
