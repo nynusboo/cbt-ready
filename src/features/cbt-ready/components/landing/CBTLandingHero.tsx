@@ -16,7 +16,6 @@ import {
 	CBT_PROJECT_META,
 	CBT_WORKFLOW_STEPS,
 	type CBTWorkflowStep,
-	getRealPracticeUrl,
 } from "@/features/cbt-ready/data/cbt-project-content";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
@@ -83,8 +82,6 @@ function renderStepAction(code: string) {
 }
 
 export const CBTLandingHero = () => {
-	const realPracticeUrl = getRealPracticeUrl();
-
 	return (
 		<section
 			id="tong-quan"
@@ -151,10 +148,10 @@ export const CBTLandingHero = () => {
 								size="lg"
 								className="min-h-12 w-full gap-2 rounded-xl border-border/80 bg-card px-5 text-sm font-semibold shadow-2xs sm:w-auto sm:text-base"
 							>
-								<a href={realPracticeUrl}>
+								<Link to="/practice">
 									<BookOpen className="size-4 shrink-0 text-primary" />
 									<span>Luyện đề thật</span>
-								</a>
+								</Link>
 							</Button>
 
 							<Button

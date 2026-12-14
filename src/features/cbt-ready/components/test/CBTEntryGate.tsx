@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { getRealPracticeUrl } from "@/features/cbt-ready/data/cbt-project-content";
 import type { CBTSessionProfile } from "@/features/cbt-ready/types";
 import { Button } from "@/shared/components/ui/button";
 import { Card } from "@/shared/components/ui/card";
@@ -19,7 +18,6 @@ export const CBTEntryGate = ({ isOnline, onStart }: CBTEntryGateProps) => {
 	const [candidateCode, setCandidateCode] = useState("");
 	const [schoolOrClass, setSchoolOrClass] = useState("");
 	const [validationError, setValidationError] = useState<string | null>(null);
-	const realPracticeUrl = getRealPracticeUrl();
 
 	const handleFillSample = () => {
 		setCandidateCode("HS11A_023");
@@ -169,12 +167,12 @@ export const CBTEntryGate = ({ isOnline, onStart }: CBTEntryGateProps) => {
 								<p>Không cần tài khoản • Tự xóa dữ liệu tạm khi đăng xuất.</p>
 								<p>
 									Muốn làm đề thi thật?{" "}
-									<a
-										href={realPracticeUrl}
+									<Link
+										to="/practice"
 										className="font-semibold text-primary hover:underline"
 									>
 										Sang trang Luyện tập →
-									</a>
+									</Link>
 								</p>
 							</div>
 						</form>

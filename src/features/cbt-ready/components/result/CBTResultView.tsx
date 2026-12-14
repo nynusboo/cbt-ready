@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import {
 	ArrowRight,
@@ -13,7 +14,6 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CBTScenarioIllustration } from "@/features/cbt-ready/components/illustrations/CBTScenarioIllustration";
-import { getRealPracticeUrl } from "@/features/cbt-ready/data/cbt-project-content";
 import { CBT_WORD_QUESTIONS } from "@/features/cbt-ready/data/cbt-word-questions";
 import type {
 	CBTOptionKey,
@@ -64,7 +64,6 @@ export const CBTResultView = ({
 	const [expandedIllustrations, setExpandedIllustrations] = useState<
 		Record<string, boolean>
 	>({});
-	const realPracticeUrl = getRealPracticeUrl();
 
 	const filteredQuestions = useMemo(() => {
 		return CBT_WORD_QUESTIONS.filter((question) => {
@@ -185,10 +184,10 @@ export const CBTResultView = ({
 									variant="outline"
 									className="min-h-11 w-full shrink-0 gap-1.5 rounded-xl border-primary/35 bg-card font-bold text-foreground hover:bg-primary/10 sm:w-auto"
 								>
-									<a href={realPracticeUrl}>
+									<Link to="/practice">
 										<span>Luyện tập làm đề thật</span>
 										<ArrowRight className="size-4 text-primary" />
-									</a>
+									</Link>
 								</Button>
 							</div>
 

@@ -29,7 +29,7 @@ export const CBT_EXTERNAL_RESOURCES = {
 } as const;
 
 export function getRealPracticeUrl(_hostname?: string): string {
-	return "https://studynyn.us/practice";
+	return "/practice";
 }
 
 export interface CBTWorkflowStep {

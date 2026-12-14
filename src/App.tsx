@@ -8,6 +8,8 @@ import {
 import { Toaster } from "sonner";
 import CBTReadyLandingPage from "@/pages/CBTReadyLandingPage";
 import CBTReadyTestPage from "@/pages/CBTReadyTestPage";
+import GraduationExamListPage from "@/pages/GraduationExamListPage";
+import GraduationExamTakePage from "@/pages/GraduationExamTakePage";
 
 const rootRoute = createRootRoute({
 	component: () => (
@@ -42,11 +44,25 @@ const testRoute = createRoute({
 	component: CBTReadyTestPage,
 });
 
+const practiceRoute = createRoute({
+	getParentRoute: () => rootRoute,
+	path: "/practice",
+	component: GraduationExamListPage,
+});
+
+const practiceExamRoute = createRoute({
+	getParentRoute: () => rootRoute,
+	path: "/practice/$examId",
+	component: GraduationExamTakePage,
+});
+
 const routeTree = rootRoute.addChildren([
 	indexRoute,
 	cbtRoute,
 	cbtTestRoute,
 	testRoute,
+	practiceRoute,
+	practiceExamRoute,
 ]);
 
 const router = createRouter({

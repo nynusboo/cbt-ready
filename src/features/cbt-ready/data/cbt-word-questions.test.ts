@@ -65,16 +65,10 @@ describe("CBT_WORD_QUESTIONS", () => {
 });
 
 describe("getRealPracticeUrl", () => {
-	it("always points to https://studynyn.us/practice in standalone deployment", () => {
-		expect(getRealPracticeUrl("cbt.studynyn.us")).toBe(
-			"https://studynyn.us/practice",
-		);
-		expect(getRealPracticeUrl("cbt-ready.vercel.app")).toBe(
-			"https://studynyn.us/practice",
-		);
-		expect(getRealPracticeUrl("localhost")).toBe(
-			"https://studynyn.us/practice",
-		);
+	it("always points to internal /practice route in standalone deployment", () => {
+		expect(getRealPracticeUrl("cbt.studynyn.us")).toBe("/practice");
+		expect(getRealPracticeUrl("cbt-ready.vercel.app")).toBe("/practice");
+		expect(getRealPracticeUrl("localhost")).toBe("/practice");
 	});
 });
 

@@ -1,0 +1,534 @@
+[
+  {
+    "id": "exam_dol_a2a8cdca4a4b",
+    "title": "Đề chính thức tốt nghiệp THPT môn Công nghệ - Nông nghiệp năm 2026 - Mã đề 0734",
+    "subject": "Công nghệ (Nông nghiệp)",
+    "year": "2026",
+    "examCode": "0734",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 24,
+      "tf": 4,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_dol_8840abb02100",
+    "title": "Đề chính thức tốt nghiệp THPT môn Giáo dục KTPL năm 2026 - Mã đề 1026",
+    "subject": "Giáo dục KT&PL",
+    "year": "2026",
+    "examCode": "1026",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 24,
+      "tf": 4,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_1796480722129jfy2tcq7",
+    "title": "Đề Thi Tốt Nghiệp THPT 2026 Môn Hóa Bộ Giáo Dục Mã Đề 0323",
+    "subject": "Hóa học",
+    "year": "2026",
+    "examCode": "0323",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_1796480758613lbskiklt",
+    "title": "Đề Thi Tốt Nghiệp THPT 2026 Môn Hóa Lần 2 Bộ Giáo Dục Mã Đề 0344",
+    "subject": "Hóa học",
+    "year": "2026",
+    "examCode": "0344",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_1796499202330cfvene4d",
+    "title": "Đề Thi Tốt Nghiệp THPT 2026 Lịch Sử Bộ Giáo Dục Mã Đề 0809",
+    "subject": "Lịch sử",
+    "year": "2026",
+    "examCode": "0809",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 24,
+      "tf": 4,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_17964992217105v6sth72",
+    "title": "Đề Thi Tốt Nghiệp THPT 2026 Lịch Sử Lần 2 Bộ Giáo Dục Mã Đề 0804",
+    "subject": "Lịch sử",
+    "year": "2026",
+    "examCode": "0804",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 24,
+      "tf": 4,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_1796465881878mqipljpp",
+    "title": "Đề Thi Tốt Nghiệp THPT 2026 Môn Sinh Bộ Giáo Dục Mã Đề 0430",
+    "subject": "Sinh học",
+    "year": "2026",
+    "examCode": "0430",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_dol_307fdc6d659f",
+    "title": "Đề chính thức tốt nghiệp THPT môn Tin học năm 2026 - Mã đề 0525",
+    "subject": "Tin học",
+    "year": "2026",
+    "examCode": "0525",
+    "durationMinutes": 50,
+    "questionCount": 30,
+    "countsByType": {
+      "mc": 24,
+      "tf": 6,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_1796496253294kfahkmky",
+    "title": "Đề Thi Tốt Nghiệp THPT 2026 Tiếng Anh Bộ Giáo Dục Mã Đề 1134",
+    "subject": "Tiếng Anh",
+    "year": "2026",
+    "examCode": "1134",
+    "durationMinutes": 50,
+    "questionCount": 40,
+    "countsByType": {
+      "mc": 40,
+      "tf": 0,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_1796496232709h52df3ar",
+    "title": "Đề Thi Tốt Nghiệp THPT 2026 Tiếng Anh Lần 2 Bộ Giáo Dục Mã Đề 1102",
+    "subject": "Tiếng Anh",
+    "year": "2026",
+    "examCode": "1102",
+    "durationMinutes": 50,
+    "questionCount": 40,
+    "countsByType": {
+      "mc": 40,
+      "tf": 0,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_dol_ec078c22cdc3",
+    "title": "Đề chính thức Tốt nghiệp THPT môn Tiếng Anh năm 2026",
+    "subject": "Tiếng Anh",
+    "year": "2026",
+    "examCode": null,
+    "durationMinutes": 50,
+    "questionCount": 40,
+    "countsByType": {
+      "mc": 40,
+      "tf": 0,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_1796492433558hsuk7re6",
+    "title": "Đề chính thức kỳ thi tốt nghiệp THPT năm 2026 lần 2 môn Toán",
+    "subject": "Toán",
+    "year": "2026",
+    "examCode": null,
+    "durationMinutes": 90,
+    "questionCount": 22,
+    "countsByType": {
+      "mc": 12,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_1796492077037y2fsimny",
+    "title": "Đề chính thức kỳ thi tốt nghiệp THPT năm 2026 môn Toán",
+    "subject": "Toán",
+    "year": "2026",
+    "examCode": null,
+    "durationMinutes": 90,
+    "questionCount": 22,
+    "countsByType": {
+      "mc": 12,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_1795277173770zdabhwot",
+    "title": "Đề thi Chính thức kỳ thi Tốt nghiệp THPT năm 2026 môn Vật lí - Bộ GD&ĐT (Mã đề 224)",
+    "subject": "Vật lí",
+    "year": "2026",
+    "examCode": "224",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_1796498562596q3aaknlg",
+    "title": "Đề Thi Tốt Nghiệp THPT 2026 Địa Lí Lần 2 Bộ Giáo Dục Mã Đề 0928",
+    "subject": "Địa lí",
+    "year": "2026",
+    "examCode": "0928",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_dol_b48651f7b53c",
+    "title": "Đề chính thức tốt nghiệp THPT môn Địa Lí năm 2026 - Mã đề 0921",
+    "subject": "Địa lí",
+    "year": "2026",
+    "examCode": "0921",
+    "durationMinutes": 50,
+    "questionCount": 27,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 5
+    }
+  },
+  {
+    "id": "exam_dol_8639ac70a2b6",
+    "title": "Đề chính thức tốt nghiệp THPT môn Công nghệ - Công nghiệp năm 2025",
+    "subject": "Công nghệ (Công nghiệp)",
+    "year": "2025",
+    "examCode": null,
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 24,
+      "tf": 4,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_dol_c52d2a15b4bc",
+    "title": "Đề chính thức tốt nghiệp THPT môn Giáo dục KTPL năm 2025 - Mã đề 1030",
+    "subject": "Giáo dục KT&PL",
+    "year": "2025",
+    "examCode": "1030",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 24,
+      "tf": 4,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_dol_0983e44f95e9",
+    "title": "Đề chính thức tốt nghiệp THPT môn Giáo dục KTPL năm 2025 - Mã đề 1032",
+    "subject": "Giáo dục KT&PL",
+    "year": "2025",
+    "examCode": "1032",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 24,
+      "tf": 4,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_dol_14ae2966ccff",
+    "title": "Đề chính thức tốt nghiệp THPT môn Hóa Học năm 2025 - Mã đề 0308",
+    "subject": "Hóa học",
+    "year": "2025",
+    "examCode": "0308",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_dol_d9d9f378dcef",
+    "title": "Đề chính thức tốt nghiệp THPT môn Hóa Học năm 2025 - Mã đề 0309",
+    "subject": "Hóa học",
+    "year": "2025",
+    "examCode": "0309",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_dol_8fb642a6cf0a",
+    "title": "Đề chính thức tốt nghiệp THPT môn Hóa Học năm 2025 - Mã đề 0311",
+    "subject": "Hóa học",
+    "year": "2025",
+    "examCode": "0311",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_dol_735893c7582f",
+    "title": "Đề chính thức tốt nghiệp THPT môn Lịch Sử năm 2025",
+    "subject": "Lịch sử",
+    "year": "2025",
+    "examCode": null,
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 24,
+      "tf": 4,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_dol_709fd139a9c1",
+    "title": "Đề chính thức tốt nghiệp THPT môn Sinh Học năm 2025",
+    "subject": "Sinh học",
+    "year": "2025",
+    "examCode": null,
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_dol_30f2ac8cc494",
+    "title": "Đề chính thức tốt nghiệp THPT môn Tin Học năm 2025 - Mã đề 01",
+    "subject": "Tin học",
+    "year": "2025",
+    "examCode": "01",
+    "durationMinutes": 50,
+    "questionCount": 30,
+    "countsByType": {
+      "mc": 24,
+      "tf": 6,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_dol_5eab4b7b8649",
+    "title": "Đề chính thức tốt nghiệp THPT môn Tin Học năm 2025 - Mã đề 02",
+    "subject": "Tin học",
+    "year": "2025",
+    "examCode": "02",
+    "durationMinutes": 50,
+    "questionCount": 30,
+    "countsByType": {
+      "mc": 24,
+      "tf": 6,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_dol_491bf886c5e0",
+    "title": "Đề chính thức TN THPT Tiếng Anh 2025 Mã đề 1105",
+    "subject": "Tiếng Anh",
+    "year": "2025",
+    "examCode": "1105",
+    "durationMinutes": 50,
+    "questionCount": 40,
+    "countsByType": {
+      "mc": 40,
+      "tf": 0,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_dol_3db7b766a23f",
+    "title": "Đề thi chính thức TN THPT Tiếng Anh 2025 Mã đề 1126",
+    "subject": "Tiếng Anh",
+    "year": "2025",
+    "examCode": "1126",
+    "durationMinutes": 50,
+    "questionCount": 40,
+    "countsByType": {
+      "mc": 40,
+      "tf": 0,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_dol_682b5f4bc899",
+    "title": "Đề thi chính thức TN THPT Tiếng Anh 2025 Mã đề 1145",
+    "subject": "Tiếng Anh",
+    "year": "2025",
+    "examCode": "1145",
+    "durationMinutes": 50,
+    "questionCount": 40,
+    "countsByType": {
+      "mc": 40,
+      "tf": 0,
+      "sa": 0
+    }
+  },
+  {
+    "id": "exam_dol_20d6ddc1464f",
+    "title": "Đề chính thức tốt nghiệp THPT môn Toán năm 2025 - Mã đề 0102",
+    "subject": "Toán",
+    "year": "2025",
+    "examCode": "0102",
+    "durationMinutes": 90,
+    "questionCount": 22,
+    "countsByType": {
+      "mc": 12,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_dol_a3007a853ae6",
+    "title": "Đề chính thức tốt nghiệp THPT môn Toán năm 2025 - Mã đề 0103",
+    "subject": "Toán",
+    "year": "2025",
+    "examCode": "0103",
+    "durationMinutes": 90,
+    "questionCount": 22,
+    "countsByType": {
+      "mc": 12,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_dol_5a620bd25659",
+    "title": "Đề chính thức tốt nghiệp THPT môn Toán năm 2025 - Mã đề 0104",
+    "subject": "Toán",
+    "year": "2025",
+    "examCode": "0104",
+    "durationMinutes": 90,
+    "questionCount": 22,
+    "countsByType": {
+      "mc": 12,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_dol_d15f2e83fc1f",
+    "title": "Đề thi chính thức TN THPT 2025 môn Toán Lớp 12 (Đề 0101)",
+    "subject": "Toán",
+    "year": "2025",
+    "examCode": "0101",
+    "durationMinutes": 90,
+    "questionCount": 22,
+    "countsByType": {
+      "mc": 12,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_dol_67c13b8fc711",
+    "title": "Đề thi chính thức TN THPT 2025 môn Vật lí Lớp 12 (Đề 0223)",
+    "subject": "Vật lí",
+    "year": "2025",
+    "examCode": "0223",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_dol_7a3c5703efd1",
+    "title": "Đề thi chính thức TN THPT 2025 môn Vật lí Lớp 12 (Đề 0227)",
+    "subject": "Vật lí",
+    "year": "2025",
+    "examCode": "0227",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_dol_c29b9377f1b9",
+    "title": "Đề thi chính thức TN THPT 2025 môn Vật lí Lớp 12 (Đề 0232)",
+    "subject": "Vật lí",
+    "year": "2025",
+    "examCode": "0232",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_dol_1821d78822c9",
+    "title": "Đề thi chính thức TN THPT 2025 môn Vật lí Lớp 12 (Đề 0240)",
+    "subject": "Vật lí",
+    "year": "2025",
+    "examCode": "0240",
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  },
+  {
+    "id": "exam_1795433482347yjslknf7",
+    "title": "Đề chính thức tốt nghiệp THPT năm 2025 môn Địa lí - Bộ GD&ĐT",
+    "subject": "Địa lí",
+    "year": "2025",
+    "examCode": null,
+    "durationMinutes": 50,
+    "questionCount": 28,
+    "countsByType": {
+      "mc": 18,
+      "tf": 4,
+      "sa": 6
+    }
+  }
+]

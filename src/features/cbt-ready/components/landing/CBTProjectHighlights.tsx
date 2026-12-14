@@ -20,7 +20,6 @@ import {
 	CBT_PROJECT_META,
 	CBT_READY_LEVELS,
 	CBT_RESEARCH_HIGHLIGHTS,
-	getRealPracticeUrl,
 } from "@/features/cbt-ready/data/cbt-project-content";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
@@ -42,7 +41,6 @@ import {
 export const CBTProjectHighlights = () => {
 	const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 	const [flipbookOpen, setFlipbookOpen] = useState(false);
-	const realPracticeUrl = getRealPracticeUrl();
 
 	return (
 		<>
@@ -439,10 +437,10 @@ export const CBTProjectHighlights = () => {
 										size="lg"
 										className="min-h-12 flex-1 gap-2 rounded-xl border-border/80 bg-background text-sm font-semibold sm:text-base"
 									>
-										<a href={realPracticeUrl}>
+										<Link to="/practice">
 											<BookOpen className="size-4 text-primary" />
 											<span>Luyện đề thật</span>
-										</a>
+										</Link>
 									</Button>
 								</div>
 							</CardContent>
@@ -459,19 +457,19 @@ export const CBTProjectHighlights = () => {
 						• {CBT_PROJECT_META.school} ({CBT_PROJECT_META.year})
 					</p>
 					<div className="flex flex-wrap items-center justify-center gap-3">
-						<a
-							href={realPracticeUrl}
+						<Link
+							to="/practice"
 							className="font-semibold text-foreground hover:text-primary hover:underline"
 						>
-							Luyện đề thật trên StudyNyNus
-						</a>
+							Kho đề tốt nghiệp THPT
+						</Link>
 						<span aria-hidden="true">•</span>
-						<a
-							href="https://studynyn.us"
+						<Link
+							to="/cbt/test"
 							className="font-semibold text-primary hover:underline"
 						>
-							Trang chủ StudyNyNus
-						</a>
+							Thi thử CBT-Ready (20 câu)
+						</Link>
 					</div>
 				</div>
 			</footer>

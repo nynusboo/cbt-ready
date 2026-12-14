@@ -1,9 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { BookOpen, Home, RotateCcw, ShieldCheck } from "lucide-react";
-import {
-	CBT_PROJECT_META,
-	getRealPracticeUrl,
-} from "@/features/cbt-ready/data/cbt-project-content";
+import { CBT_PROJECT_META } from "@/features/cbt-ready/data/cbt-project-content";
 import { Button } from "@/shared/components/ui/button";
 import { Card, CardContent } from "@/shared/components/ui/card";
 
@@ -14,8 +11,6 @@ interface CBTSessionEndedViewProps {
 export const CBTSessionEndedView = ({
 	onStartNewSession,
 }: CBTSessionEndedViewProps) => {
-	const realPracticeUrl = getRealPracticeUrl();
-
 	return (
 		<div className="flex min-h-[100dvh] items-center justify-center bg-background px-4 py-10">
 			<Card className="w-full max-w-lg gap-0 rounded-2xl border border-border/80 bg-card py-0 shadow-2xs">
@@ -67,10 +62,10 @@ export const CBTSessionEndedView = ({
 						variant="ghost"
 						className="min-h-10 w-full gap-1.5 rounded-xl text-xs font-semibold text-primary hover:bg-primary/10 hover:text-primary"
 					>
-						<a href={realPracticeUrl}>
+						<Link to="/practice">
 							<BookOpen className="size-4" />
-							<span>Luyện tập làm đề thật trên StudyNyNus →</span>
-						</a>
+							<span>Luyện tập làm đề thi thật →</span>
+						</Link>
 					</Button>
 				</CardContent>
 			</Card>

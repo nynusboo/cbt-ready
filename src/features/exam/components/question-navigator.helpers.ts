@@ -8,8 +8,8 @@ export type QuestionNavigatorFilter = "all" | "unanswered" | "flagged";
 export interface NavigatorQuestion {
 	id: string;
 	type?: string | number;
-	passageId?: string;
-	groupId?: string;
+	passageId?: string | null;
+	groupId?: string | null;
 }
 
 export function resolveNavigatorQuestionId(
