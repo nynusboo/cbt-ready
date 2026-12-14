@@ -10,7 +10,7 @@ const OUT_DIR = path.join(ROOT, "public", "exams");
 const IMG_OUT_DIR = path.join(ROOT, "public", "exam-images");
 const RAW_BASE = "https://raw.githubusercontent.com/nynusboo/cbt-ready/main";
 const EXAMS_SHA256 =
-  "bb0b8421edee992e5a37ec30812366b7bdf1a8eb39b53b2cb8e79c75aea5e592";
+  "6fe6f3ee25d949cf5f0a70a974887343aecbec4691ae6a70b7ecd884dd7d2b36";
 const IMAGES_SHA256 =
   "f798dade8955a9d84f47599b0815ba7a9e6a304de046990e52d43ff50a13d4b2";
 
