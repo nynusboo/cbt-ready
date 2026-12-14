@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Nunito", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-body);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --background: oklch(0.985 0.005 20);
+  --foreground: rgba(0, 0, 0, 0.88);
+  --card: #ffffff;
+  --card-foreground: rgba(0, 0, 0, 0.88);
+  --popover: #ffffff;
+  --popover-foreground: rgba(0, 0, 0, 0.88);
+  --primary: oklch(0.745 0.112 19.7);
+  --primary-foreground: oklch(0.2 0.02 19.7);
+  --secondary: oklch(0.96 0.012 20);
+  --secondary-foreground: rgba(0, 0, 0, 0.84);
+  --muted: oklch(0.955 0.008 20);
+  --muted-foreground: rgba(0, 0, 0, 0.58);
+  --accent: oklch(0.96 0.012 20);
+  --accent-foreground: rgba(0, 0, 0, 0.88);
+  --destructive: #c4320a;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.09);
+  --input: rgba(0, 0, 0, 0.14);
+  --ring: oklch(0.72 0.12 19.7 / 0.75);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  line-height: 1.375;
+}
+
+* {
+  border-color: var(--border);
+}
